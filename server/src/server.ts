@@ -1,14 +1,17 @@
+import "dotenv/config";
 import express from "express";
+import connectDatabase from "./config/database.js";
 
 const app = express();
 
-const unusedVariable = "hello";
+const PORT = process.env.PORT || 5000;
 
-app.get("/", (req, res) => {
-    console.log("Request received");
-    res.send("Hello World world");
-});
+const startServer = async (): Promise<void> => {
+  await connectDatabase();
 
-app.listen(5000, () => {
-    console.log("Server running");
-});
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer();

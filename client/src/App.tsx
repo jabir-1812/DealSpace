@@ -1,11 +1,7 @@
-import Test from "./Test";
+import Register from "./pages/Register";
 
 function App() {
-    return (
-        <div>
-            <Test />
-        </div>
-    );
+    return <Register />;
 }
 
 export default App;

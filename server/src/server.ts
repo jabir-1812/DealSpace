@@ -1,17 +1,30 @@
-import "dotenv/config";
-import express from "express";
-import connectDatabase from "./config/database.js";
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+
+import connectDatabase from './config/database.js';
+import userRoutes from './routes/user.routes.js';
 
 const app = express();
 
 const PORT = process.env.PORT || 5000;
 
-const startServer = async (): Promise<void> => {
-  await connectDatabase();
+app.use(
+    cors({
+        origin: 'http://localhost:5173',
+    }),
+);
 
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+app.use(express.json());
+
+app.use('/users', userRoutes);
+
+const startServer = async (): Promise<void> => {
+    await connectDatabase();
+
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
 };
 
 startServer();

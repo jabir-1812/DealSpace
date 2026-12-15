@@ -1,7 +1,27 @@
-import Register from "./pages/Register";
+import {BrowserRouter, Route, Routes} from "react-router-dom";
+
+import { Toaster } from "react-hot-toast";
+
+import UserLayout from "./pages/userPages/UserLayout";
+import Home from "./pages/userPages/Home";
+import Login from "./pages/userPages/Login";
+import Register from "./pages/userPages/Register";
 
 function App() {
-    return <Register />;
+    return (
+        <>
+            <Toaster/>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<Home/>}></Route>
+                    <Route path="/user" element={<UserLayout/>}>
+                        <Route path="login" element={<Login/>}></Route>
+                        <Route path="register" element={<Register/>}></Route>
+                    </Route>
+                </Routes>
+            </BrowserRouter>
+        </>
+    ) 
 }
 
 export default App;

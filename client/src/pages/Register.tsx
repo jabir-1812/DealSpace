@@ -1,21 +1,18 @@
 import { useState } from "react";
 import type { RegisterRequest } from "../types/auth.types";
-// import { useDispatch } from "react-redux";
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { registerUser } from "../store/slices/authSlice";
 
 const Register = () => {
-    // const dispatch = useDispatch();
     const dispatch = useAppDispatch();
 
     const { loading, error, success } = useAppSelector((state) => state.auth);
     const [formData, setFormData] = useState<RegisterRequest>({
-        name: "",
         email: "",
         password: "",
+        confirmPassword: ""
     });
 
-    // const [count, setCount] = useState(0);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = e.target;
@@ -26,22 +23,7 @@ const Register = () => {
         });
     };
 
-    //   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    //     e.preventDefault();
-
-    //     console.log(formData);
-    //   };
-    // const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    //   e.preventDefault();
-
-    //   try {
-    //     const response = await api.post("/users/register", formData);
-
-    //     console.log(response.data);
-    //   } catch (error) {
-    //     console.error(error);
-    //   }
-    // };
+   
     const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -54,8 +36,7 @@ const Register = () => {
                 <h1 className="mb-6 text-2xl font-bold text-gray-800">
                     Create Account
                 </h1>
-                {/* <h1>count{count}</h1>
-                <button onClick={()=>setCount(count+1)}>increase</button> */}
+                
                 {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
 
                 {success && (
@@ -122,12 +103,6 @@ const Register = () => {
                         />
                     </div>
 
-                    {/* <button
-            type="submit"
-            className="w-full rounded-md bg-blue-600 py-2 font-medium text-white hover:bg-blue-700"
-          >
-            Register
-          </button> */}
                     <button
                         type="submit"
                         disabled={loading}

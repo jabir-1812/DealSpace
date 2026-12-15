@@ -1,10 +1,9 @@
 import User from '../models/user.model.js';
-import type IUserRepository from './interfaces/user.repository.interface.js';
+import type {IUserRepository} from './user.repository.interface.js';
 
 class UserRepository implements IUserRepository {
-    async createUser(name: string, email: string, password: string) {
+    async createUser(email: string, password: string) {
         const user = await User.create({
-            name,
             email,
             password,
         });

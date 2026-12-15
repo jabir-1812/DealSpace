@@ -1,35 +1,26 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
-import api from "../../services/api";
+import userApi from "../../api/userAxios";
 import type { RegisterRequest, RegisterResponse } from "../../types/auth.types";
 
-interface AuthState {
-    loading: boolean;
-    error: string | null;
-    success: boolean;
-}
-
-const initialState: AuthState = {
-    loading: false,
-    error: null,
-    success: false,
-};
-
+console.log("userApi: ", userApi)
 export const registerUser = createAsyncThunk<
     RegisterResponse,
     RegisterRequest,
     { rejectValue: string }
 >("auth/registerUser", async (userData, { rejectWithValue }) => {
     try {
-        const response = await api.post<RegisterResponse>(
-            "/users/register",
+        const response = await userApi.post<RegisterResponse>(
+            "/register",
             userData,
         );
-
+        // console.log("response: ", response)
+        // console.log("response.data: ", response.data)
         return response.data;
     } catch (error: unknown) {
         if (axios.isAxiosError(error)) {
+            // console.log("rejected response obj from api: ", error.response)
             return rejectWithValue(
                 error.response?.data?.message || "Registration failed",
             );
@@ -39,6 +30,16 @@ export const registerUser = createAsyncThunk<
     }
 });
 
+
+interface AuthState {
+    userData: object | null;
+}
+
+const initialState: AuthState = {
+    userData: null
+};
+
+
 const authSlice = createSlice({
     name: "auth",
     initialState,
@@ -46,19 +47,26 @@ const authSlice = createSlice({
     extraReducers: (builder) => {
         builder
             .addCase(registerUser.pending, (state) => {
-                state.loading = true;
-                state.error = null;
-                state.success = false;
+                // state.loading = true;
+                // state.error = null;
+                // state.success = false;
+                console.log(state)
             })
 
-            .addCase(registerUser.fulfilled, (state) => {
-                state.loading = false;
-                state.success = true;
+            .addCase(registerUser.fulfilled, (state, action) => {
+                // state.loading = false;
+                // state.success = true;
+                console.log(state)
+                state.userData=action.payload.user
             })
 
             .addCase(registerUser.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.payload ?? "Registration failed";
+                // console.log("rejected case run.", "state:", state, ".action:", action)
+                // console.log(".action:", action)
+                // state.loading = false;
+                // state.error = action.payload ?? "Registration failed";
+                console.log(state, action)
+
             });
     },
 });

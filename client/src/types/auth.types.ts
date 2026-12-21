@@ -6,7 +6,23 @@ export interface RegisterRequest {
 
 export interface RegisterResponse {
     message: string;
-    user: {
+    userData: {
+        _id: string;
+        name: string;
+        email: string;
+        createdAt: string;
+        updatedAt: string;
+    };
+}
+
+export interface LoginRequest {
+        email: string;
+        password: string;
+}
+
+export interface LoginResponse {
+    message: string;
+    userData: {
         _id: string;
         name: string;
         email: string;

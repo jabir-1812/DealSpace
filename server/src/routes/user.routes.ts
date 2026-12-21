@@ -18,5 +18,7 @@ const userService = new UserService(
 const userController = new UserController(userService);
 
 router.post('/register', userController.register);
+router.post('/login', userController.login);
+router.post('/logout', userController.logout)
 
 export default router;

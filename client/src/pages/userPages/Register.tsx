@@ -6,6 +6,7 @@ import type {RegisterRequest} from "../../types/auth.types";
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { registerUser } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
+import {useNavigate} from "react-router-dom";
 
 export default function Register() {
     const userData=useAppSelector((state)=>state.auth.userData)
@@ -19,30 +20,32 @@ export default function Register() {
         control,
         name: "password"
     });
-    const [formSubmissionLoading, setFromSubmissionLoading] = useState(false);
-    const [formSubmissionError, setFromSubmissionError] = useState("");
+    const [formSubmissionLoading, setFormSubmissionLoading] = useState(false);
+    const [formSubmissionError, setFormSubmissionError] = useState("");
 
     const dispatch = useAppDispatch();
+    const navigate = useNavigate();
 
 
     const onSubmit: SubmitHandler<RegisterRequest> = async function (formData){
         try {
-            setFromSubmissionLoading(true);
-            setFromSubmissionError("")
+            setFormSubmissionLoading(true);
+            setFormSubmissionError("")
             // console.log(formData)
             const result = await dispatch(registerUser(formData)).unwrap();
             // console.log("result from thunk:", result)
-            toast.success("success")
+            toast.success("success");
+            navigate('/user/home', {replace: true})
         } catch (error) {
             // console.log(error)
             // console.log("error response from thunk", error);
             const errorMessage = typeof error === "string"
                 ? error
                 : "Sign up error";
-            toast.error(errorMessage || "sign up error")
-            setFromSubmissionError(errorMessage)
+            toast.error(errorMessage)
+            setFormSubmissionError(errorMessage)
         }finally{
-            setFromSubmissionLoading(false);
+            setFormSubmissionLoading(false);
         }
     }
   return (
@@ -129,7 +132,7 @@ export default function Register() {
             </div>
         </form>
         <div className='bg-green-200'>
-            {userData && <div>{userData.email} ----{userData._id}</div>}
+            {userData ? <div>{userData.email} ----{userData._id}</div> : <div>No user data</div>}
         </div>
     </div>
   )

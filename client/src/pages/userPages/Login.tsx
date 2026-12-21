@@ -2,40 +2,49 @@ import React, { useState } from 'react'
 import { Eye, EyeOff } from "lucide-react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import Header from '../../components/Header'
+import type {LoginRequest} from "../../types/auth.types";
+import { loginUser } from '../../store/slices/authSlice';
 import { useAppDispatch } from '../../store/hooks';
 import userApi  from '../../api/userAxios';
 import axios from "axios";
+import toast from 'react-hot-toast';
+import {useNavigate} from "react-router-dom";
 
 export default function Login() {
 
     const [showPassword, setShowPassword] = useState(false);
     const dispatch = useAppDispatch();
 
+    const [formSubmissionLoading, setFormSubmissionLoading] = useState(false);
     const [formSubmissionError, setFormSubmissionError] = useState("");
     
-    interface LoginFormData {
-        email: string;
-        password: string;
-    }
-    const {register, handleSubmit, formState: {errors}} = useForm<LoginFormData>();
+    const {register, handleSubmit, formState: {errors}} = useForm<LoginRequest>();
 
-    const onSubmit: SubmitHandler<LoginFormData> = async function (formData){
-        console.log(formData)
+    const navigate=useNavigate();
+
+    const onSubmit: SubmitHandler<LoginRequest> = async function (formData){
+        
         try {
-            setFormSubmissionError("");
-            const response = await userApi.post("/user/login", formData);
+            setFormSubmissionLoading(true);
+            setFormSubmissionError("")
 
-            if (!response.data.success) {
-                setFormSubmissionError(response.data.message);
-                return;
-            }
+            const result = await dispatch(loginUser(formData)).unwrap();
+            console.log("result from thunk:", result);
+            toast.success("success");
+            navigate('/user/home', {replace: true})
         } catch (error) {
-            if (axios.isAxiosError(error)) {
-                setFormSubmissionError(error.response?.data?.message);
-            } else {
-                console.log("error in |Login.tsx|=>", error);
-            }
+            console.log("error response from thunk: ", error)
+
+           const errorMessage = typeof error === "string"
+                ? error
+                : "Sign in error";
+            toast.error(errorMessage)
+            setFormSubmissionError(errorMessage)
+        }finally{
+            setFormSubmissionLoading(false);
         }
+            
+        
     }
   return (
     <div className="min-h-screen bg-full-white">
@@ -47,6 +56,9 @@ export default function Login() {
                     Welcome Back
                 </h1>
 
+                {formSubmissionError && (
+                    <p className='text-sm text-red-500'>{formSubmissionError}</p>
+                )}
                 <form
                     onSubmit={handleSubmit(onSubmit)}
                     className="flex flex-col gap-5 rounded-lg border border-light-gray p-6"

@@ -42,3 +42,12 @@ export function BlackButton({className, children}: ButtonProps){
         </button>
     )
 }
+
+
+export function LightRedButton({className, children}: ButtonProps){
+    return(
+        <button className={`px-2 py-1 text-red-400 text-xs md:text-base bg-red-50 border-1 rounded border-red-400 hover:bg-red-100 cursor-pointer ${className}`}>
+            {children}
+        </button>
+    )
+}

@@ -1,3 +1,5 @@
+import { StatusCode } from '../constants/statusCodes.js';
+import AppError from '../errors/AppError.js';
 import type {IUserRepository} from '../repositories/user.repository.interface.js';
 import type { IPasswordService } from './password.service.interface.js';
 import type ITokenService from './token.service.interface.js';
@@ -11,13 +13,13 @@ class UserService {
 
     async registerUser(email: string, password: string, confirmPassword: string) {
         if(password !== confirmPassword){
-            throw new Error ("Passwords do not match");
+            throw new AppError ("Passwords do not match", StatusCode.BAD_REQUEST);
         }
 
         const existingUser = await this.userRepository.findUserByEmail(email);
 
         if (existingUser) {
-            throw new Error('User already exists');
+            throw new AppError('User already exists', StatusCode.CONFLICT);
         }
 
         const hashedPassword = await this.passwordService.hash(password)
@@ -42,6 +44,39 @@ class UserService {
             accessToken,
             refreshToken
         }
+    }
+
+
+    async loginUser(email: string, password: string){
+        const userData =await this.userRepository.findUserByEmail(email);
+
+        console.log("userData:", userData)
+        if(!userData){
+            throw new AppError("User not found", StatusCode.NOT_FOUND);
+        }
+
+        const isPasswordMatch=await this.passwordService.compare(password, userData.password);
+
+        if(!isPasswordMatch){
+            throw new AppError("Password or email is wrong", StatusCode.UNAUTHORIZED);
+        }
+
+        const accessToken = this.tokenService.generateAccessToken(
+            userData._id.toString()
+        );
+
+        const refreshToken = this.tokenService.generateRefreshToken(
+            userData._id.toString()
+        );
+
+        const { password: _, ...userWithoutPassword } = userData.toObject();
+
+        return {
+            userData: userWithoutPassword,
+            accessToken,
+            refreshToken
+        }
+
     }
 }
 

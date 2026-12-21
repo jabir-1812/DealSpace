@@ -6,6 +6,7 @@ import UserLayout from "./pages/userPages/UserLayout";
 import Home from "./pages/userPages/Home";
 import Login from "./pages/userPages/Login";
 import Register from "./pages/userPages/Register";
+import UserHome from "./pages/userPages/UserHome";
 
 function App() {
     return (
@@ -17,6 +18,7 @@ function App() {
                     <Route path="/user" element={<UserLayout/>}>
                         <Route path="login" element={<Login/>}></Route>
                         <Route path="register" element={<Register/>}></Route>
+                        <Route path="home" element={<UserHome/>}></Route>
                     </Route>
                 </Routes>
             </BrowserRouter>

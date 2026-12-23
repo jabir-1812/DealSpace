@@ -15,5 +15,9 @@ export const env = {
 
     accessTokenSecret: requiredEnv("JWT_ACCESS_TOKEN_SECRET"),
 
-    refreshTokenSecret: requiredEnv("JWT_REFRESH_TOKEN_SECRET")
+    refreshTokenSecret: requiredEnv("JWT_REFRESH_TOKEN_SECRET"),
+
+    nodeMailerEmail: requiredEnv("NODEMAILER_EMAIL"),
+
+    nodeMailerEmailPassword: requiredEnv("NODEMAILER_EMAIL_PASSWORD")
 };

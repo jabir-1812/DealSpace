@@ -16,6 +16,11 @@ const userSchema = new Schema(
         password: {
             type: String,
             required: true
+        },
+
+        isEmailVerfied: {
+            type: Boolean,
+            default: false
         }
     },
     {

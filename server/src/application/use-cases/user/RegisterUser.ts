@@ -2,7 +2,7 @@ import type { IUserRepository } from "../../../domain/repositories/IUserReposito
 import type { IPasswordHasher } from "../../interfaces/services/IPasswordHasher.js";
 import { AppError } from "../../errors/AppError.js";
 import { StatusCode } from "../../../constants/statusCodes.js";
-import type ITokenService from "../../../services/token.service.interface.js";
+import type {ITokenService} from "../../interfaces/services/ITokenService.js";
 
 export interface RegisterUserRequest {
     email: string;

@@ -1,0 +1,65 @@
+import express from "express";
+import cors from 'cors';
+import cookieParser from "cookie-parser";
+import { UserRepository } from "../infrastructure/database/mongoose/repositories/UserRepository.js";
+import { PasswordHasher } from "../infrastructure/services/PasswordHasher.js";
+import { RegisterUser } from "../application/use-cases/user/RegisterUser.js";
+import { UserController } from "../presentation/http/controllers/UserController.js";
+import { createUserRoutes } from "../presentation/http/routes/userRoutes.js";
+import { errorMiddleware } from "../presentation/http/middlewares/errorMiddleware.js";
+import { StatusCode } from "../constants/statusCodes.js";
+import {AppError} from "../application/errors/AppError.js";
+import { TokenService } from "../infrastructure/services/TokenService.js";
+import { LoginUser } from "../application/use-cases/user/LoginUser.js";
+
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser());
+
+const userRepository = new UserRepository();
+
+const passwordHasher = new PasswordHasher();
+
+const tokenService = new TokenService();
+
+const registerUser = new RegisterUser(
+    userRepository,
+    passwordHasher,
+    tokenService
+);
+
+const loginUser = new LoginUser(
+    userRepository,
+    passwordHasher,
+    tokenService
+);
+
+const userController = new UserController(
+    registerUser,
+    loginUser
+);
+
+app.use(
+  cors({
+    origin: [
+        "http://localhost:5173", 
+        "http://localhost:5174", 
+        "http://localhost:5175"
+    ],
+    credentials: true, //allow
+  })
+);
+
+app.use(
+    "/user",
+    createUserRoutes(userController)
+);
+
+app.use((req, res, next) => {
+    next(new AppError("Route not found", StatusCode.NOT_FOUND));
+});
+
+app.use(errorMiddleware);
+
+export default app;

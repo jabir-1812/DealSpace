@@ -2,7 +2,8 @@ import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 
-import connectDatabase from './config/database.js';
+// import connectDatabase from './config/database.js';
+import {connectDatabase} from './infrastructure/database/mongoose/connectDatabase.js';
 import cookieParser from "cookie-parser";
 import userRoutes from './routes/user.routes.js';
 import errorHandler from './middlewares/errorHandler.js';

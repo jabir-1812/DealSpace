@@ -39,7 +39,7 @@ export default function UserHome() {
             <div>User Home</div>
             {userData ? (
                 <p>
-                    {userData.email} {userData._id}
+                    {userData.email} {userData.id}
                 </p>
             ) : (
                 "no user Data"
@@ -48,28 +48,4 @@ export default function UserHome() {
             <button onClick={()=>testTheRefreshCookies()}>Test the Refresh cookies</button>
         </div>
     );
-}
-{
-    _id:objId,
-    postId:objId,
-    reason: string,
-    reporterId: objId,
-    status: string
-}
-
-{
-    _id: objId,
-    postId: objId,
-    reason: {
-        scam: number,
-        offensive: number,
-        illegal: number,
-        other:[
-            {
-                reporterId: objId,
-                description: string
-            }
-        ],
-        status: string
-    }
 }

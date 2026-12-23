@@ -7,7 +7,7 @@ export interface RegisterRequest {
 export interface RegisterResponse {
     message: string;
     userData: {
-        _id: string;
+        id: string;
         name: string;
         email: string;
         createdAt: string;
@@ -23,7 +23,7 @@ export interface LoginRequest {
 export interface LoginResponse {
     message: string;
     userData: {
-        _id: string;
+        id: string;
         name: string;
         email: string;
         createdAt: string;

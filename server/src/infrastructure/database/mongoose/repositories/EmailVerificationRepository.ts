@@ -38,6 +38,16 @@ export class EmailVerificationRepository
         };
     }
 
+    async updateAttempts(
+        userId: string,
+        attempts: number
+    ): Promise<void> {
+        await EmailVerificationModel.updateOne(
+            { userId },
+            { $set: { attempts } }
+        );
+    }
+
     async deleteByUserId(userId: string): Promise<void> {
         await EmailVerificationModel.deleteOne({ userId });
     }

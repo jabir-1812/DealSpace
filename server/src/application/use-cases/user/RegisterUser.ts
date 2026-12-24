@@ -3,7 +3,9 @@ import type { IPasswordHasher } from "../../interfaces/services/IPasswordHasher.
 import { AppError } from "../../errors/AppError.js";
 import { StatusCode } from "../../../constants/statusCodes.js";
 import type {ITokenService} from "../../interfaces/services/ITokenService.js";
-
+import type { IEmailVerificationRepository } from "../../../domain/repositories/IEmailVerificationRepository.js";
+import type { IEmailService } from "../../interfaces/services/IEmailService.js";
+import type { IOtpService } from "../../interfaces/services/IOtpService.js";
 export interface RegisterUserRequest {
     email: string;
     password: string;
@@ -23,7 +25,10 @@ export class RegisterUser {
     constructor(
         private readonly userRepository: IUserRepository,
         private readonly passwordHasher: IPasswordHasher,
-        private readonly tokenService: ITokenService
+        // private readonly tokenService: ITokenService,
+        private readonly otpService: IOtpService,
+        private readonly emailVerificationRepository: IEmailVerificationRepository,
+        private readonly emailService: IEmailService
     ) {}
 
     async execute(data: RegisterUserRequest) {
@@ -92,19 +97,53 @@ export class RegisterUser {
             id: crypto.randomUUID(),
             // name: data.name,
             email: data.email,
-            password: hashedPassword
+            password: hashedPassword,
+            isEmailVerified: false
         });
         //clearning the password when sending, for security
         userData.password="";
 
-        const accessToken = this.tokenService.generateAccessToken(userData.id);
-        const refreshToken = this.tokenService.generateRefreshToken(userData.id);
+        // 4. Generate OTP
+        const otp = this.otpService.generate();
 
-        return {
-            userData,
-            accessToken,
-            refreshToken
+        if((!process.env.NODE_ENV) || process.env.NODE_ENV!=="production_mode"){
+            console.log("OTP: ", otp)
         }
+
+        // 5. Hash OTP
+        const otpHash =
+            await this.otpService.hash(otp);
+
+        // 6. Set expiration
+        const expiresAt = new Date(
+            Date.now() + 5 * 60 * 1000
+        );
+
+        // 7. Store verification information
+        await this.emailVerificationRepository.create({
+            id: crypto.randomUUID(),
+            userId: userData.id,
+            otpHash,
+            expiresAt,
+            attempts: 0
+        });
+
+        // 8. Send OTP
+        await this.emailService.sendVerificationEmail(
+            userData.email,
+            otp
+        );
+
+        // const accessToken = this.tokenService.generateAccessToken(userData.id);
+        // const refreshToken = this.tokenService.generateRefreshToken(userData.id);
+
+        // return {
+        //     userData,
+        //     accessToken,
+        //     refreshToken
+        // }
+        return {
+            message: "Verification OTP sent to your email"
+        };
     }
 }
-

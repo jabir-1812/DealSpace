@@ -11,7 +11,8 @@ export class UserRepository implements IUserRepository {
             id: createdUser._id.toString(),
             // name: createdUser.name,
             email: createdUser.email,
-            password: createdUser.password
+            password: createdUser.password,
+            isEmailVerified: createdUser.isEmailVerified
         };
     }
 
@@ -26,7 +27,8 @@ export class UserRepository implements IUserRepository {
             id: user._id.toString(),
             // name: user.name,
             email: user.email,
-            password: user.password
+            password: user.password,
+            isEmailVerified: user.isEmailVerified
         };
     }
 
@@ -41,7 +43,22 @@ export class UserRepository implements IUserRepository {
             id: user._id.toString(),
             // name: user.name,
             email: user.email,
-            password: user.password
+            password: user.password,
+            isEmailVerified: user.isEmailVerified
         };
+    }
+
+    async updateEmailVerificationStatus(
+        userId: string,
+        isEmailVerified: boolean
+    ): Promise<void> {
+        await UserModel.updateOne(
+            { id: userId },
+            {
+                $set: {
+                    isEmailVerified
+                }
+            }
+        );
     }
 }

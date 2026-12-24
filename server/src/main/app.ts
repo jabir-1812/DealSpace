@@ -11,6 +11,10 @@ import { StatusCode } from "../constants/statusCodes.js";
 import {AppError} from "../application/errors/AppError.js";
 import { TokenService } from "../infrastructure/services/TokenService.js";
 import { LoginUser } from "../application/use-cases/user/LoginUser.js";
+import { OtpService } from "../infrastructure/services/OtpService.js";
+import { EmailVerificationRepository } from "../infrastructure/database/mongoose/repositories/EmailVerificationRepository.js";
+import { EmailService } from "../infrastructure/services/EmailService.js";
+import { VerifyEmailOtp } from "../application/use-cases/VerifyEmailOtp.js";
 
 const app = express();
 
@@ -18,15 +22,26 @@ app.use(express.json());
 app.use(cookieParser());
 
 const userRepository = new UserRepository();
-
 const passwordHasher = new PasswordHasher();
+const otpService = new OtpService();
+const emailVerificationRepository = new EmailVerificationRepository();
+const emailService = new EmailService();
 
 const tokenService = new TokenService();
 
 const registerUser = new RegisterUser(
     userRepository,
     passwordHasher,
-    tokenService
+    // tokenService,
+    otpService,
+    emailVerificationRepository,
+    emailService
+);
+
+const verifyEmailOtp = new VerifyEmailOtp(
+    userRepository,
+    emailVerificationRepository,
+    otpService
 );
 
 const loginUser = new LoginUser(
@@ -37,6 +52,7 @@ const loginUser = new LoginUser(
 
 const userController = new UserController(
     registerUser,
+    verifyEmailOtp,
     loginUser
 );
 

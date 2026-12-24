@@ -1,15 +1,16 @@
-import nodemailer from "nodemailer";
+import nodemailer, {type Transporter} from "nodemailer";
 import type { IEmailService } from "../../application/interfaces/services/IEmailService.js";
+import { env } from "../../config/env.js";
 
 export class EmailService implements IEmailService {
-    private readonly transporter;
+    private readonly transporter: Transporter;
 
     constructor() {
         this.transporter = nodemailer.createTransport({
             service: "gmail",
             auth: {
-                user: process.env.EMAIL_USER,
-                pass: process.env.EMAIL_PASSWORD
+                user: env.nodeMailerEmail,
+                pass: env.nodeMailerEmailPassword
             }
         });
     }
@@ -19,7 +20,7 @@ export class EmailService implements IEmailService {
         otp: string
     ): Promise<void> {
         await this.transporter.sendMail({
-            from: process.env.EMAIL_USER,
+            from: env.nodeMailerEmail,
             to: email,
             subject: "Verify your email",
             text: `Your verification OTP is: ${otp}`

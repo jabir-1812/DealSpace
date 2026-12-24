@@ -1,12 +1,12 @@
-class AppError extends Error {
-    statusCode: number;
+// class AppError extends Error {
+//     statusCode: number;
 
-    constructor(message: string, statusCode: number) {
-        super(message);
-        this.statusCode = statusCode;
+//     constructor(message: string, statusCode: number) {
+//         super(message);
+//         this.statusCode = statusCode;
 
-        Object.setPrototypeOf(this, AppError.prototype);
-    }
-}
+//         Object.setPrototypeOf(this, AppError.prototype);
+//     }
+// }
 
-export default AppError;
+// export default AppError;

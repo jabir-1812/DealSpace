@@ -12,6 +12,11 @@ export function createUserRoutes(
     );
 
     router.post(
+        "/verify-email",
+        userController.verifyEmail.bind(userController)
+    );
+
+    router.post(
         "/login",
         userController.login.bind(userController)
     );

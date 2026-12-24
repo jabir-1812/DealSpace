@@ -5,5 +5,10 @@ export interface IEmailVerificationRepository {
 
     findByUserId(userId: string): Promise<EmailVerification | null>;
 
+    updateAttempts(
+        userId: string,
+        attempts: number
+    ): Promise<void>;
+    
     deleteByUserId(userId: string): Promise<void>;
 }

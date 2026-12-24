@@ -5,6 +5,7 @@ import { connectDatabase } from "../infrastructure/database/mongoose/connectData
 
 const PORT = process.env.PORT || 5000;
 
+
 const startServer = async (): Promise<void> => {
     await connectDatabase();
 

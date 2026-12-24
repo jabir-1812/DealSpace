@@ -1,12 +1,14 @@
 import type { Request, Response, NextFunction } from "express";
 import { RegisterUser } from "../../../application/use-cases/user/RegisterUser.js";
+import { VerifyEmailOtp } from "../../../application/use-cases/VerifyEmailOtp.js";
 import { LoginUser } from "../../../application/use-cases/user/LoginUser.js";
 import { StatusCode } from "../../../constants/statusCodes.js";
-import AppError from "../../../errors/AppError.js";
+import {AppError} from "../../../application/errors/AppError.js";
 
 export class UserController {
     constructor(
         private readonly registerUser: RegisterUser,
+        private readonly verifyEmailOtp: VerifyEmailOtp,
         private readonly loginUser: LoginUser
     ) {}
 
@@ -16,34 +18,65 @@ export class UserController {
         next: NextFunction
     ): Promise<void> {
         try {
+            // console.log("request body: ", req.body)
+            // if(!req.body?.email || !req.body?.password || req.body?.confirmPassword){
+            //     throw new AppError(
+            //         "Email, password and confirmPassword are required hehe",
+            //         StatusCode.BAD_REQUEST
+            //     );
+            // }
             const { email, password, confirmPassword } = req.body;
 
             // Request body validation
             if (
-                typeof email !== "string" ||
-                typeof password !== "string" ||
-                typeof confirmPassword !== "string"
+                !email || typeof email !== "string" ||
+                !password || typeof password !== "string" ||
+                !confirmPassword || typeof confirmPassword !== "string"
             ) {
                 throw new AppError(
                     "Email, password and confirmPassword are required",
                     StatusCode.BAD_REQUEST
                 );
             }
-            const {userData, accessToken, refreshToken} = await this.registerUser.execute({
+            // const {userData, accessToken, refreshToken} = await this.registerUser.execute({
+            //     email,
+            //     password,
+            //     confirmPassword
+            // });
+
+            // res.status(StatusCode.CREATED).json({
+            //     message: "User registered successfully",
+            //     userData,
+            //     accessToken,
+            //     refreshToken,
+            // });
+
+            const result = await this.registerUser.execute({
                 email,
                 password,
                 confirmPassword
             });
 
-            res.status(StatusCode.CREATED).json({
-                message: "User registered successfully",
-                userData,
-                accessToken,
-                refreshToken,
+            console.log("result of registration: ", result);
+            res.status(StatusCode.OK).json({
+                message:"siiuuu"
             });
+
+
         } catch (error) {
             next(error);
         }
+    }
+
+    async verifyEmail(req: Request, res: Response) {
+        const { email, otp } = req.body;
+
+        const result = await this.verifyEmailOtp.execute({
+            email,
+            otp
+        });
+
+        res.status(StatusCode.OK).json(result);
     }
 
     async login(

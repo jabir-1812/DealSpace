@@ -1,8 +1,9 @@
-import type { IUserRepository } from "../../domain/repositories/IUserRepository.js";
-import type { IEmailVerificationRepository } from "../../domain/repositories/IEmailVerificationRepository.js";
-import type { IOtpService } from "../interfaces/services/IOtpService.js";
-import { AppError } from "../errors/AppError.js";
-import { StatusCode } from "../../constants/statusCodes.js";
+import type { IUserRepository } from "../../../domain/repositories/IUserRepository.js";
+import type { IEmailVerificationRepository } from "../../../domain/repositories/IEmailVerificationRepository.js";
+import type { IOtpService } from "../../interfaces/services/IOtpService.js";
+import { AppError } from "../../errors/AppError.js";
+import { StatusCode } from "../../../constants/statusCodes.js";
+import type { ITokenService } from "../../interfaces/services/ITokenService.js";
 
 export interface VerifyEmailOtpRequest {
     email: string;
@@ -13,7 +14,8 @@ export class VerifyEmailOtp {
     constructor(
         private readonly userRepository: IUserRepository,
         private readonly emailVerificationRepository: IEmailVerificationRepository,
-        private readonly otpService: IOtpService
+        private readonly otpService: IOtpService,
+        private readonly tokenService: ITokenService
     ) {}
 
     async execute(data: VerifyEmailOtpRequest) {
@@ -99,8 +101,20 @@ export class VerifyEmailOtp {
             user.id
         );
 
+        // return {
+        //     message: "Email verified successfully"
+        // };
+
+        const accessToken =
+            this.tokenService.generateAccessToken(user.id);
+
+        const refreshToken =
+            this.tokenService.generateRefreshToken(user.id);
+
         return {
-            message: "Email verified successfully"
+            message: "Email verified successfully",
+            accessToken,
+            refreshToken
         };
     }
 }

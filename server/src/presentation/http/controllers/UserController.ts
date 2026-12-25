@@ -1,9 +1,10 @@
 import type { Request, Response, NextFunction } from "express";
 import { RegisterUser } from "../../../application/use-cases/user/RegisterUser.js";
-import { VerifyEmailOtp } from "../../../application/use-cases/VerifyEmailOtp.js";
+import { VerifyEmailOtp } from "../../../application/use-cases/user/VerifyEmailOtp.js";
 import { LoginUser } from "../../../application/use-cases/user/LoginUser.js";
 import { StatusCode } from "../../../constants/statusCodes.js";
 import {AppError} from "../../../application/errors/AppError.js";
+import { env } from "../../../config/env.js";
 
 export class UserController {
     constructor(
@@ -51,6 +52,7 @@ export class UserController {
             //     refreshToken,
             // });
 
+            //if everything is success, the otp is sent to the user email
             const result = await this.registerUser.execute({
                 email,
                 password,
@@ -68,15 +70,57 @@ export class UserController {
         }
     }
 
-    async verifyEmail(req: Request, res: Response) {
-        const { email, otp } = req.body;
+    // async verifyEmail(req: Request, res: Response) {
+    //     const { email, otp } = req.body;
 
-        const result = await this.verifyEmailOtp.execute({
-            email,
-            otp
-        });
+    //     //after verifying email otp, the tokens are generated and returned as result.
+    //     const result = await this.verifyEmailOtp.execute({
+    //         email,
+    //         otp
+    //     });
 
-        res.status(StatusCode.OK).json(result);
+    //     res.status(StatusCode.OK).json(result);
+    // }
+
+    async verifyEmail(
+        req: Request,
+        res: Response,
+        next: NextFunction
+    ): Promise<void> {
+        try {
+            const { email, otp } = req.body;
+
+            const {
+                message,
+                accessToken,
+                refreshToken
+            } = await this.verifyEmailOtp.execute({
+                email,
+                otp
+            });
+
+            res.cookie("accessToken", accessToken, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production_mode",
+                sameSite: "strict",
+                path: "/",
+                maxAge: 15 * 60 * 1000
+            });
+
+            res.cookie("refreshToken", refreshToken, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "production_mode",
+                sameSite: "strict",
+                path: "/user/refresh-token",
+                maxAge: 7 * 24 * 60 * 60 * 1000
+            });
+
+            res.status(StatusCode.OK).json({
+                message
+            });
+        } catch (error) {
+            next(error);
+        }
     }
 
     async login(
@@ -98,7 +142,7 @@ export class UserController {
 
             res.cookie("accessToken", accessToken, {
                 httpOnly: true,
-                secure: false,
+                secure: process.env.NODE_ENV === "production_mode",
                 sameSite: "strict",
                 path: "/",
                 maxAge: 15 * 60 * 1000
@@ -106,7 +150,7 @@ export class UserController {
 
             res.cookie("refreshToken", refreshToken, {
                 httpOnly: true,
-                secure: false,
+                secure: process.env.NODE_ENV === "production_mode",
                 sameSite: "strict",
                 path: "/user/refresh-token",
                 maxAge: 7 * 24 * 60 * 60 * 1000

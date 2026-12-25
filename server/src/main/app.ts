@@ -14,7 +14,7 @@ import { LoginUser } from "../application/use-cases/user/LoginUser.js";
 import { OtpService } from "../infrastructure/services/OtpService.js";
 import { EmailVerificationRepository } from "../infrastructure/database/mongoose/repositories/EmailVerificationRepository.js";
 import { EmailService } from "../infrastructure/services/EmailService.js";
-import { VerifyEmailOtp } from "../application/use-cases/VerifyEmailOtp.js";
+import { VerifyEmailOtp } from "../application/use-cases/user/VerifyEmailOtp.js";
 
 const app = express();
 
@@ -41,7 +41,8 @@ const registerUser = new RegisterUser(
 const verifyEmailOtp = new VerifyEmailOtp(
     userRepository,
     emailVerificationRepository,
-    otpService
+    otpService,
+    tokenService
 );
 
 const loginUser = new LoginUser(

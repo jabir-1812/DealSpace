@@ -100,9 +100,7 @@ export class RegisterUser {
             password: hashedPassword,
             isEmailVerified: false
         });
-        //clearning the password when sending, for security
-        userData.password="";
-
+        
         // 4. Generate OTP
         const otp = this.otpService.generate();
 
@@ -143,7 +141,8 @@ export class RegisterUser {
         //     refreshToken
         // }
         return {
-            message: "Verification OTP sent to your email"
+            message: "Verification OTP sent to your email",
+            userEmail: data.email
         };
     }
 }

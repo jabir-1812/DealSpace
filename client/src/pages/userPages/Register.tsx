@@ -4,7 +4,7 @@ import { useForm, useWatch, type SubmitHandler } from "react-hook-form";
 import Header from '../../components/Header';
 import type {RegisterRequest} from "../../types/auth.types";
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
-import { registerUser } from '../../store/slices/authSlice';
+import { requestRegistrationOtp } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
 import {useNavigate} from "react-router-dom";
 
@@ -32,10 +32,10 @@ export default function Register() {
             setFormSubmissionLoading(true);
             setFormSubmissionError("")
             // console.log(formData)
-            const result = await dispatch(registerUser(formData)).unwrap();
+            const result = await dispatch(requestRegistrationOtp(formData)).unwrap();
             // console.log("result from thunk:", result)
             toast.success("success");
-            navigate('/user/home', {replace: true})
+            navigate("verify-email-otp", {replace: true})
         } catch (error) {
             // console.log(error)
             // console.log("error response from thunk", error);

@@ -13,6 +13,7 @@ export interface RegisterResponse {
         createdAt: string;
         updatedAt: string;
     };
+    userEmail?: string;
 }
 
 export interface LoginRequest {

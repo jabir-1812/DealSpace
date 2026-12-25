@@ -5,11 +5,16 @@ import userApi from "../../api/userAxios";
 import type { RegisterRequest, RegisterResponse, LoginRequest, LoginResponse } from "../../types/auth.types";
 
 console.log("userApi: ", userApi)
-export const registerUser = createAsyncThunk<
+
+
+
+
+
+export const requestRegistrationOtp = createAsyncThunk<
     RegisterResponse,
     RegisterRequest,
     { rejectValue: string }
->("auth/registerUser", async (formData, { rejectWithValue }) => {
+>("auth/requestRegistrationOtp", async (formData, { rejectWithValue }) => {
     try {
         const response = await userApi.post<RegisterResponse>(
             "/register",
@@ -29,6 +34,32 @@ export const registerUser = createAsyncThunk<
         return rejectWithValue("Registration failed");
     }
 });
+
+
+
+
+
+
+export const verifyRegistrationOtp = createAsyncThunk("auth/verifyRegistrationOtp", async ({formData, userEmail}, {rejectWithValue})=>{
+    try {
+        const response = await userApi.post("/verify-email", {...formData, email:userEmail});
+        // console.log("response: ", response)
+        // console.log("response.data: ", response.data)
+        return response.data;
+    } catch (error) {
+        if (axios.isAxiosError(error)) {
+            // console.log("rejected response obj from api: ", error.response)
+            return rejectWithValue(
+                error.response?.data?.message || "OTP submission is failed",
+            );
+        }
+
+        return rejectWithValue("OTP submission is failed");
+    }
+})
+
+
+
 
 
 export const loginUser = createAsyncThunk<
@@ -57,6 +88,11 @@ export const loginUser = createAsyncThunk<
     }
 })
 
+
+
+
+
+
 interface LogoutResponse {
     message: string;
 }
@@ -81,12 +117,20 @@ export const logoutUser = createAsyncThunk<
     }
 });
 
+
+
+
+
+
+
 interface AuthState {
     userData: object | null;
+    userEmail?: string | null;
 }
 
 const initialState: AuthState = {
-    userData: null
+    userData: null,
+    userEmail: null
 };
 
 
@@ -96,28 +140,35 @@ const authSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
-            .addCase(registerUser.pending, (state) => {
+            .addCase(requestRegistrationOtp.pending, (state) => {
                 // state.loading = true;
                 // state.error = null;
                 // state.success = false;
                 console.log(state)
             })
 
-            .addCase(registerUser.fulfilled, (state, action) => {
+            .addCase(requestRegistrationOtp.fulfilled, (state, action) => {
                 // state.loading = false;
                 // state.success = true;
                 console.log(state)
                 console.log("action payload:", action.payload)
-                state.userData=action.payload.userData
+                state.userEmail=action.payload.userEmail
             })
 
-            .addCase(registerUser.rejected, (state, action) => {
+            .addCase(requestRegistrationOtp.rejected, (state, action) => {
                 // console.log("rejected case run.", "state:", state, ".action:", action)
                 // console.log(".action:", action)
                 // state.loading = false;
                 // state.error = action.payload ?? "Registration failed";
                 console.log(state, action)
 
+            })
+
+
+            .addCase(verifyRegistrationOtp.fulfilled, (state, action)=>{
+                console.log(state)
+                console.log("verfiyRegstrtnOTP/action payload:", action.payload)
+                state.userData=action.payload.userData
             })
 
 

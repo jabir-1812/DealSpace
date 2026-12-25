@@ -113,6 +113,7 @@ export class VerifyEmailOtp {
 
         return {
             message: "Email verified successfully",
+            userData: user,
             accessToken,
             refreshToken
         };

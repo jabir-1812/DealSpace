@@ -61,7 +61,8 @@ export class UserController {
 
             console.log("result of registration: ", result);
             res.status(StatusCode.OK).json({
-                message:"siiuuu"
+                message:result.message,
+                userEmail: result.userEmail
             });
 
 
@@ -88,12 +89,14 @@ export class UserController {
         next: NextFunction
     ): Promise<void> {
         try {
+            console.log("req body:", req.body)
             const { email, otp } = req.body;
 
             const {
                 message,
                 accessToken,
-                refreshToken
+                refreshToken,
+                userData
             } = await this.verifyEmailOtp.execute({
                 email,
                 otp
@@ -116,7 +119,8 @@ export class UserController {
             });
 
             res.status(StatusCode.OK).json({
-                message
+                message,
+                userData
             });
         } catch (error) {
             next(error);

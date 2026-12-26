@@ -1,9 +1,9 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from '../../components/Header'
 import { useForm } from 'react-hook-form';
 import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { useNavigate } from 'react-router-dom';
-import { verifyRegistrationOtp } from '../../store/slices/authSlice';
+import { resendRegistrationOtp, verifyRegistrationOtp } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
 
 export default function VerifyEmailOtp() {
@@ -38,6 +38,53 @@ export default function VerifyEmailOtp() {
             setFormSubmissionLoading(false);
         }
     }
+
+    const [timeLeft, setTimeLeft] = useState(1);
+    const [isResending, setIsResending] = useState(false);
+
+    const handleResendOtp = async () => {
+        if (timeLeft > 0 || isResending) {
+            return;
+        }
+
+        try {
+            setIsResending(true);
+
+            // Call your resend OTP API here
+            // await userApi.post("/resend-otp", { email });
+            const result = await dispatch(resendRegistrationOtp(userEmail)).unwrap();
+
+            console.log("result from thunk resend OTP:", result)
+            toast.success("success");
+
+            setTimeLeft(1);
+        } catch (error) {
+            console.error("Failed to resend OTP", error);
+            // console.log(error)
+            // console.log("error response from thunk", error);
+            const errorMessage = typeof error === "string"
+                ? error
+                : "Failed to resend OTP";
+            toast.error(errorMessage)
+            setFormSubmissionError(errorMessage)
+        } finally {
+            setIsResending(false);
+            setFormSubmissionLoading(false);
+        }
+    };
+
+    useEffect(() => {
+        if (timeLeft === 0) {
+            return;
+        }
+
+        const timer = setInterval(() => {
+            setTimeLeft((prev) => prev - 1);
+        }, 1000);
+
+        return () => clearInterval(timer);
+    }, [timeLeft]);
+
   return (
        <div>
         <Header/>
@@ -58,6 +105,30 @@ export default function VerifyEmailOtp() {
                     </button>
                 </div>
             </form>
+        </div>
+        <div></div>
+        <div className="mt-4 text-center">
+            {timeLeft > 0 && (
+                <p className="mb-2 text-sm text-gray-500">
+                    Resend OTP in{" "}
+                    <span className="font-semibold">
+                        00:{String(timeLeft).padStart(2, "0")}
+                    </span>
+                </p>
+            )}
+
+            <button
+                type="button"
+                onClick={handleResendOtp}
+                disabled={timeLeft > 0 || isResending}
+                className={`text-sm font-medium ${
+                    timeLeft > 0 || isResending
+                        ? "cursor-not-allowed text-gray-400"
+                        : "text-blue-600 hover:underline"
+                }`}
+            >
+                {isResending ? "Resending..." : "Resend OTP"}
+            </button>
         </div>
        </div> 
   )

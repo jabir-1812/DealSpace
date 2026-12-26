@@ -6,15 +6,22 @@ export interface RegisterRequest {
 
 export interface RegisterResponse {
     message: string;
-    userData: {
-        id: string;
-        name: string;
-        email: string;
-        createdAt: string;
-        updatedAt: string;
-    };
-    userEmail?: string;
+    userEmail: string;
 }
+
+export interface ResendEmailOtpRequest{
+    userEmail: string;
+}
+
+export interface ResendEmailOtpResponse{
+    userEmail: string
+}
+
+export interface VerifyEmailOtpRequest{
+    email: string,
+    otp: string
+}
+
 
 export interface LoginRequest {
         email: string;

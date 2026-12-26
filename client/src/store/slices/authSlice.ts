@@ -2,7 +2,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from "axios";
 
 import userApi from "../../api/userAxios";
-import type { RegisterRequest, RegisterResponse, LoginRequest, LoginResponse } from "../../types/auth.types";
+import type { RegisterRequest, RegisterResponse, LoginRequest, LoginResponse, VerifyEmailOtpRequest, ResendEmailOtpRequest, ResendEmailOtpResponse } from "../../types/auth.types";
 
 console.log("userApi: ", userApi)
 
@@ -39,10 +39,38 @@ export const requestRegistrationOtp = createAsyncThunk<
 
 
 
+export const resendRegistrationOtp = createAsyncThunk<
+   ResendEmailOtpResponse,
+   ResendEmailOtpRequest,
+   {rejectValue: string}
+>("auth/resendEmailOtpRequest", async (userEmail, {rejectWithValue}) =>{
+    try {
+        const response = await userApi.post<RegisterResponse>(
+            "/verify-email/resend-otp",
+            {email: userEmail},
+        );
+        // console.log("response: ", response)
+        // console.log("response.data: ", response.data)
+        return response.data;
+    } catch (error) {
+        if (axios.isAxiosError(error)) {
+            // console.log("rejected response obj from api: ", error.response)
+            return rejectWithValue(
+                error.response?.data?.message || "Resend OTP failed",
+            );
+        }
+
+        return rejectWithValue("Resend OTP failed");
+    }
+})
+
+
+
+
 
 export const verifyRegistrationOtp = createAsyncThunk("auth/verifyRegistrationOtp", async ({formData, userEmail}, {rejectWithValue})=>{
     try {
-        const response = await userApi.post("/verify-email", {...formData, email:userEmail});
+        const response = await userApi.post("/register/verify-email", {...formData, email:userEmail});
         // console.log("response: ", response)
         // console.log("response.data: ", response.data)
         return response.data;
@@ -162,6 +190,14 @@ const authSlice = createSlice({
                 // state.error = action.payload ?? "Registration failed";
                 console.log(state, action)
 
+            })
+
+
+
+            .addCase(resendRegistrationOtp.fulfilled, (state, action)=>{
+                console.log(state)
+                console.log("action payload:", action.payload)
+                state.userEmail=action.payload.userEmail
             })
 
 

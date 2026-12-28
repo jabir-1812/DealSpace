@@ -5,11 +5,13 @@ import { LoginUser } from "../../../application/use-cases/user/LoginUser.js";
 import { StatusCode } from "../../../constants/statusCodes.js";
 import {AppError} from "../../../application/errors/AppError.js";
 import { env } from "../../../config/env.js";
+import type { ResendVerifyEmailOtp } from "../../../application/use-cases/user/ResendVerifyEmailOtp.js";
 
 export class UserController {
     constructor(
         private readonly registerUser: RegisterUser,
         private readonly verifyEmailOtp: VerifyEmailOtp,
+        private readonly resendVerifyEmailOtp: ResendVerifyEmailOtp,
         private readonly loginUser: LoginUser
     ) {}
 
@@ -123,6 +125,27 @@ export class UserController {
                 userData
             });
         } catch (error) {
+            next(error);
+        }
+    }
+
+
+    async resendOtp(req: Request, res: Response, next: NextFunction):Promise<void>{
+        try {
+            console.log("resend OTP req body", req.body);
+            const {email}=req.body;
+
+            const result = await this.resendVerifyEmailOtp.execute(email);
+
+            console.log("result of resend Otp:", result);
+
+            res.status(StatusCode.OK).json({
+                message: "resend OTP succesfull",
+                userEmail: email
+            })
+
+        } catch (error) {
+            console.log("resend OTP error: ", error);
             next(error);
         }
     }

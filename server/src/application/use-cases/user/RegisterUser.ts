@@ -104,7 +104,7 @@ export class RegisterUser {
         // 4. Generate OTP
         const otp = this.otpService.generate();
 
-        if((!process.env.NODE_ENV) || process.env.NODE_ENV!=="production_mode"){
+        if(process.env.NODE_ENV!=="production_mode"){
             console.log("OTP: ", otp)
         }
 
@@ -123,7 +123,8 @@ export class RegisterUser {
             userId: userData.id,
             otpHash,
             expiresAt,
-            attempts: 0
+            attempts: 0,
+            resendCount: 0
         });
 
         // 8. Send OTP

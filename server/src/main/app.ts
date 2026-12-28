@@ -15,6 +15,7 @@ import { OtpService } from "../infrastructure/services/OtpService.js";
 import { EmailVerificationRepository } from "../infrastructure/database/mongoose/repositories/EmailVerificationRepository.js";
 import { EmailService } from "../infrastructure/services/EmailService.js";
 import { VerifyEmailOtp } from "../application/use-cases/user/VerifyEmailOtp.js";
+import { ResendVerifyEmailOtp } from "../application/use-cases/user/ResendVerifyEmailOtp.js";
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use(cookieParser());
 const userRepository = new UserRepository();
 const passwordHasher = new PasswordHasher();
 const otpService = new OtpService();
+
 const emailVerificationRepository = new EmailVerificationRepository();
 const emailService = new EmailService();
 
@@ -45,6 +47,13 @@ const verifyEmailOtp = new VerifyEmailOtp(
     tokenService
 );
 
+const resendVerifyEmailOtp = new ResendVerifyEmailOtp(
+    userRepository,
+    emailVerificationRepository,
+    otpService,
+    emailService
+);
+
 const loginUser = new LoginUser(
     userRepository,
     passwordHasher,
@@ -54,6 +63,7 @@ const loginUser = new LoginUser(
 const userController = new UserController(
     registerUser,
     verifyEmailOtp,
+    resendVerifyEmailOtp,
     loginUser
 );
 

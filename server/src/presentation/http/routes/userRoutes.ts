@@ -12,9 +12,11 @@ export function createUserRoutes(
     );
 
     router.post(
-        "/verify-email",
+        "/register/verify-email",
         userController.verifyEmail.bind(userController)
     );
+
+    router.post("/verify-email/resend-otp", userController.resendOtp.bind(userController));
 
     router.post(
         "/login",

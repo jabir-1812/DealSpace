@@ -1,21 +1,16 @@
 import mongoose, { Schema, Document } from "mongoose";
 
 export interface IEmailVerification extends Document {
-    id: string;
     userId: string;
     otpHash: string;
+    createdAt: Date;
     expiresAt: Date;
     attempts: number;
+    resendCount: number
 }
 
 const emailVerificationSchema = new Schema<IEmailVerification>(
     {
-        id: {
-            type: String,
-            required: true,
-            unique: true
-        },
-
         userId: {
             type: String,
             required: true
@@ -35,6 +30,12 @@ const emailVerificationSchema = new Schema<IEmailVerification>(
             type: Number,
             required: true,
             default: 0
+        },
+        
+        resendCount: {
+            type: Number,
+            default: 0,
+            required: true
         }
     },
     {

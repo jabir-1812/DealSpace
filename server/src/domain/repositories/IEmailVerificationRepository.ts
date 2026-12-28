@@ -11,4 +11,6 @@ export interface IEmailVerificationRepository {
     ): Promise<void>;
     
     deleteByUserId(userId: string): Promise<void>;
+
+    updateById(id: string, data: Omit<EmailVerification, "id" | "userId">):Promise<void>;
 }

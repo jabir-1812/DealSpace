@@ -61,4 +61,14 @@ export class UserRepository implements IUserRepository {
             }
         );
     }
+
+    async findIdByEmail(email: string): Promise<string | null>{
+        const user = await UserModel.findOne({ email }).select('_id').lean();
+
+        if(!user){
+            return null;
+        }
+
+        return user._id.toString();
+    }
 }

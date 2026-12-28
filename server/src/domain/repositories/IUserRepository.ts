@@ -11,4 +11,6 @@ export interface IUserRepository {
         userId: string,
         isEmailVerified: boolean
     ): Promise<void>;
+
+    findIdByEmail(email: string): Promise<string | null>;
 }

@@ -39,7 +39,7 @@ export default function VerifyEmailOtp() {
         }
     }
 
-    const [timeLeft, setTimeLeft] = useState(1);
+    const [timeLeft, setTimeLeft] = useState(60);
     const [isResending, setIsResending] = useState(false);
 
     const handleResendOtp = async () => {
@@ -57,7 +57,7 @@ export default function VerifyEmailOtp() {
             console.log("result from thunk resend OTP:", result)
             toast.success("success");
 
-            setTimeLeft(1);
+            setTimeLeft(60);
         } catch (error) {
             console.error("Failed to resend OTP", error);
             // console.log(error)

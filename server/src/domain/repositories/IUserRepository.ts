@@ -1,7 +1,7 @@
-import type { User } from "../entities/User.js";
+import type { CreateUserData, User } from '../entities/User.js';
 
 export interface IUserRepository {
-    create(user: User): Promise<User>;
+    create(user: CreateUserData): Promise<User>;
 
     findByEmail(email: string): Promise<User | null>;
 
@@ -9,8 +9,10 @@ export interface IUserRepository {
 
     updateEmailVerificationStatus(
         userId: string,
-        isEmailVerified: boolean
+        isEmailVerified: boolean,
     ): Promise<void>;
 
     findIdByEmail(email: string): Promise<string | null>;
+
+    findByGoogleId(googleId: string): Promise<User | null>;
 }

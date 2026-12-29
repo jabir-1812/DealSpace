@@ -1,50 +1,48 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document } from 'mongoose';
 
 export interface IEmailVerification extends Document {
     userId: string;
     otpHash: string;
-    createdAt: Date;
     expiresAt: Date;
     attempts: number;
-    resendCount: number
+    resendCount: number;
 }
 
 const emailVerificationSchema = new Schema<IEmailVerification>(
     {
         userId: {
             type: String,
-            required: true
+            required: true,
         },
 
         otpHash: {
             type: String,
-            required: true
+            required: true,
         },
 
         expiresAt: {
             type: Date,
-            required: true
+            required: true,
         },
 
         attempts: {
             type: Number,
             required: true,
-            default: 0
+            default: 0,
         },
-        
+
         resendCount: {
             type: Number,
             default: 0,
-            required: true
-        }
+            required: true,
+        },
     },
     {
-        timestamps: true
-    }
+        timestamps: true,
+    },
 );
 
-export const EmailVerificationModel =
-    mongoose.model<IEmailVerification>(
-        "EmailVerification",
-        emailVerificationSchema
-    );
+export const EmailVerificationModel = mongoose.model<IEmailVerification>(
+    'EmailVerification',
+    emailVerificationSchema,
+);

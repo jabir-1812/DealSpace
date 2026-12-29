@@ -1,18 +1,21 @@
-import type { IUserRepository } from "../../../../domain/repositories/IUserRepository.js";
-import type { User } from "../../../../domain/entities/User.js";
-import { UserModel } from "../models/UserModel.js";
+import type { IUserRepository } from '../../../../domain/repositories/IUserRepository.js';
+import type { CreateUserData, User } from '../../../../domain/entities/User.js';
+import { UserModel } from '../models/UserModel.js';
 
 export class UserRepository implements IUserRepository {
-
-    async create(user: User): Promise<User> {
-        const createdUser = await UserModel.create(user);
+    async create(user: CreateUserData): Promise<User> {
+        const createdUser = await UserModel.create({
+            email: user.email,
+            password: user.password ?? null,
+            isEmailVerified: user.isEmailVerified,
+            googleId: user.googleId ?? null,
+        });
 
         return {
             id: createdUser._id.toString(),
-            // name: createdUser.name,
             email: createdUser.email,
-            password: createdUser.password,
-            isEmailVerified: createdUser.isEmailVerified
+            password: createdUser.password ?? undefined,
+            isEmailVerified: createdUser.isEmailVerified,
         };
     }
 
@@ -25,10 +28,10 @@ export class UserRepository implements IUserRepository {
 
         return {
             id: user._id.toString(),
-            // name: user.name,
+            name: user.name,
             email: user.email,
-            password: user.password,
-            isEmailVerified: user.isEmailVerified
+            password: user.password ?? undefined,
+            isEmailVerified: user.isEmailVerified,
         };
     }
 
@@ -41,34 +44,38 @@ export class UserRepository implements IUserRepository {
 
         return {
             id: user._id.toString(),
-            // name: user.name,
+            name: user.name,
             email: user.email,
-            password: user.password,
-            isEmailVerified: user.isEmailVerified
+            password: user.password ?? undefined,
+            isEmailVerified: user.isEmailVerified,
         };
     }
 
     async updateEmailVerificationStatus(
         userId: string,
-        isEmailVerified: boolean
+        isEmailVerified: boolean,
     ): Promise<void> {
         await UserModel.updateOne(
-            { id: userId },
+            { _id: userId },
             {
                 $set: {
-                    isEmailVerified
-                }
+                    isEmailVerified,
+                },
             }
         );
     }
 
-    async findIdByEmail(email: string): Promise<string | null>{
+    async findIdByEmail(email: string): Promise<string | null> {
         const user = await UserModel.findOne({ email }).select('_id').lean();
 
-        if(!user){
+        if (!user) {
             return null;
         }
 
         return user._id.toString();
+    }
+
+    async findByGoogleId(googleId: string): Promise<User | null> {
+        return await UserModel.findOne({ googleId });
     }
 }

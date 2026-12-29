@@ -5,10 +5,9 @@ import Header from '../../components/Header'
 import type {LoginRequest} from "../../types/auth.types";
 import { loginUser } from '../../store/slices/authSlice';
 import { useAppDispatch } from '../../store/hooks';
-import userApi  from '../../api/userAxios';
-import axios from "axios";
 import toast from 'react-hot-toast';
 import {useNavigate} from "react-router-dom";
+import GoogleLoginButton from '../../components/Button/GoogleLoginButton';
 
 export default function Login() {
 
@@ -142,7 +141,11 @@ export default function Login() {
                         Sign in
                     </button>
                 </form>
+                <div>
+                    <GoogleLoginButton/>
+                </div>
             </div>
+            
         </main>
     </div>
   )

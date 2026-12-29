@@ -7,6 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../store/hooks';
 import { requestRegistrationOtp } from '../../store/slices/authSlice';
 import toast from 'react-hot-toast';
 import {useNavigate} from "react-router-dom";
+import GoogleLoginButton from '../../components/Button/GoogleLoginButton';
 
 export default function Register() {
     const userData=useAppSelector((state)=>state.auth.userData)
@@ -131,6 +132,9 @@ export default function Register() {
                 </button>
             </div>
         </form>
+        <div>
+            <GoogleLoginButton/>
+        </div>
         <div className='bg-green-200'>
             {userData ? <div>{userData.email} ----{userData._id}</div> : <div>No user data</div>}
         </div>

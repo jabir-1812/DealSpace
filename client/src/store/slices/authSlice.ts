@@ -4,7 +4,7 @@ import axios from "axios";
 import userApi from "../../api/userAxios";
 import type { RegisterRequest, RegisterResponse, LoginRequest, LoginResponse, VerifyEmailOtpRequest, ResendEmailOtpRequest, ResendEmailOtpResponse } from "../../types/auth.types";
 
-console.log("userApi: ", userApi)
+// console.log("userApi: ", userApi)
 
 
 
@@ -85,6 +85,27 @@ export const verifyRegistrationOtp = createAsyncThunk("auth/verifyRegistrationOt
         return rejectWithValue("OTP submission is failed");
     }
 })
+
+
+
+
+export const googleLogin = createAsyncThunk("auth/googleLogin", async (googleIdToken, {rejectWithValue})=>{
+    try {
+        const response = await userApi.post("/google-login", {googleIdToken})
+        // console.log("response: ", response)
+        // console.log("response.data: ", response.data)
+        return response.data;
+    } catch (error) {
+        if (axios.isAxiosError(error)) {
+                // console.log("rejected response obj from api: ", error.response)
+                return rejectWithValue(
+                    error.response?.data?.message || "Google Login is failed",
+                );
+            }
+
+            return rejectWithValue("Google Login is failed");
+        }
+    })
 
 
 
@@ -204,6 +225,11 @@ const authSlice = createSlice({
             .addCase(verifyRegistrationOtp.fulfilled, (state, action)=>{
                 console.log(state)
                 console.log("verfiyRegstrtnOTP/action payload:", action.payload)
+                state.userData=action.payload.userData
+            })
+
+
+            .addCase(googleLogin.fulfilled,(state, action)=>{
                 state.userData=action.payload.userData
             })
 

@@ -3,8 +3,5 @@ export interface IOtpService {
 
     hash(otp: string): Promise<string>;
 
-    compare(
-        otp: string,
-        hashedOtp: string
-    ): Promise<boolean>;
+    compare(otp: string, hashedOtp: string): Promise<boolean>;
 }

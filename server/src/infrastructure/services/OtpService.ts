@@ -1,6 +1,6 @@
-import crypto from "crypto";
-import bcrypt from "bcrypt";
-import type { IOtpService } from "../../application/interfaces/services/IOtpService.js";
+import crypto from 'crypto';
+import bcrypt from 'bcrypt';
+import type { IOtpService } from '../../application/interfaces/services/IOtpService.js';
 
 export class OtpService implements IOtpService {
     generate(): string {
@@ -11,10 +11,7 @@ export class OtpService implements IOtpService {
         return bcrypt.hash(otp, 10);
     }
 
-    async compare(
-        otp: string,
-        hashedOtp: string
-    ): Promise<boolean> {
+    async compare(otp: string, hashedOtp: string): Promise<boolean> {
         return bcrypt.compare(otp, hashedOtp);
     }
 }

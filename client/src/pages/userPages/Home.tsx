@@ -15,7 +15,7 @@ export default function Home() {
         <div className='flex justify-center'>
             <BlackButton>see all deals</BlackButton>
         </div>
-        {userData ? <p>{userData.email} {userData._id} </p> : "no user Data"}
+        {userData ? <p>{userData.email&& userData.email} {userData._id} </p> : "no user Data"}
     </div>
   )
 }

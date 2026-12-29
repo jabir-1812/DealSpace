@@ -1,32 +1,46 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Schema } from 'mongoose';
 
-const userSchema = new Schema(
+
+
+export interface IUserDocument {
+    name: string;
+    email: string;
+    password?: string | null;
+    isEmailVerified: boolean;
+    googleId?: string | null;
+}
+
+
+const userSchema = new Schema<IUserDocument>(
     {
-        // name: {
-        //     type: String,
-        //     required: true
-        // },
+        name: {
+            type: String,
+        },
 
         email: {
             type: String,
             required: true,
-            unique: true
+            unique: true,
         },
 
         password: {
             type: String,
-            required: true
+            default: null
         },
 
         isEmailVerified: {
             type: Boolean,
-            default: false
-        }
+            default: false,
+        },
+        googleId: {
+            type: String,
+            unique: true,
+            sparse: true,
+        },
     },
     {
-        timestamps: true
-    }
+        timestamps: true,
+    },
 );
 
-export const UserModel =
-    mongoose.model("User", userSchema);
+export const UserModel = mongoose.model<IUserDocument>('User', userSchema);

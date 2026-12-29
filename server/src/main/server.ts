@@ -1,10 +1,9 @@
-import "dotenv/config";
+import 'dotenv/config';
 
-import app from "./app.js";
-import { connectDatabase } from "../infrastructure/database/mongoose/connectDatabase.js";
+import app from './app.js';
+import { connectDatabase } from '../infrastructure/database/mongoose/connectDatabase.js';
 
 const PORT = process.env.PORT || 5000;
-
 
 const startServer = async (): Promise<void> => {
     await connectDatabase();

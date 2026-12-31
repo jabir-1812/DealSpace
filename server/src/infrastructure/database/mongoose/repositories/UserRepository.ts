@@ -30,6 +30,7 @@ export class UserRepository implements IUserRepository {
             id: user._id.toString(),
             name: user.name,
             email: user.email,
+            isAdmin: user.isAdmin,
             password: user.password ?? undefined,
             isEmailVerified: user.isEmailVerified,
         };

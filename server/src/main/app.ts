@@ -18,6 +18,9 @@ import { VerifyEmailOtp } from '../application/use-cases/user/VerifyEmailOtp.js'
 import { ResendVerifyEmailOtp } from '../application/use-cases/user/ResendVerifyEmailOtp.js';
 import { LoginWithGoogle } from '../application/use-cases/user/LoginWithGoogle.js';
 import { GoogleAuthService } from '../infrastructure/services/GoogleAuthService.js';
+import { AdminController } from '../presentation/http/controllers/admin/adminController.js';
+import { createAdminRoutes } from '../presentation/http/routes/adminRoutes.js';
+import { LoginAdmin } from '../application/use-cases/admin/LoginAdmin.js';
 
 const app = express();
 
@@ -74,6 +77,9 @@ const userController = new UserController(
     loginUser,
 );
 
+const loginAdmin = new LoginAdmin(userRepository, passwordHasher, tokenService);
+const adminController = new AdminController(loginAdmin);
+
 app.use(
     cors({
         origin: [
@@ -86,6 +92,7 @@ app.use(
 );
 
 app.use('/user', createUserRoutes(userController));
+app.use('/admin', createAdminRoutes(adminController));
 
 app.use((req, res, next) => {
     next(new AppError('Route not found', StatusCode.NOT_FOUND));

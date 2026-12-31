@@ -3,6 +3,7 @@ export interface User {
     name?: string;
     email: string;
     password?: string | undefined;
+    isAdmin: boolean;
     isEmailVerified: boolean;
     googleId?: string;
 }

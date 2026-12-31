@@ -115,11 +115,11 @@ export const loginUser = createAsyncThunk<
     LoginResponse,
     LoginRequest,
     { rejectValue: string}
->("auth/loginUser", async(FormData, {rejectWithValue})=>{
+>("auth/loginUser", async(formData, {rejectWithValue})=>{
     try {
         const response = await userApi.post<LoginResponse>(
             "/login",
-            FormData,
+            formData,
         );
 
         // console.log("response: ", response)

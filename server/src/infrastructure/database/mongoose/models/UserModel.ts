@@ -6,6 +6,7 @@ export interface IUserDocument {
     name: string;
     email: string;
     password?: string | null;
+    isAdmin: boolean;
     isEmailVerified: boolean;
     googleId?: string | null;
 }
@@ -26,6 +27,12 @@ const userSchema = new Schema<IUserDocument>(
         password: {
             type: String,
             default: null
+        },
+
+        isAdmin: {
+            type: Boolean,
+            default: false,
+            required: true
         },
 
         isEmailVerified: {

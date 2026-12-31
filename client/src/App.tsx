@@ -11,6 +11,9 @@ import UserHome from "./pages/userPages/UserHome";
 import ProtectedRoute from "./pages/userPages/ProtectedRoute";
 import PublicRoute from "./pages/userPages/PublicRoute";
 import NotFound from "./pages/NotFound";
+import AdminLayout from "./pages/adminPages/AdminLayout";
+import AdminLogin from "./pages/adminPages/Login";
+import Dashboard from "./pages/adminPages/Dashboard";
 
 function App() {
     return (
@@ -19,6 +22,8 @@ function App() {
             <BrowserRouter>
                 <Routes>
                     <Route path="/" element={<Home/>}></Route>
+                    
+                    {/* user */}
                     <Route path="/user" element={<UserLayout/>}>
                         {/* Public Route */}
                         <Route element={<PublicRoute/>}>
@@ -30,6 +35,12 @@ function App() {
                         <Route element={<ProtectedRoute/>}>
                             <Route path="home" element={<UserHome/>}></Route>
                         </Route> 
+                    </Route>
+
+                    {/* admin */}
+                    <Route path="/admin" element={<AdminLayout/>}>
+                        <Route path="login" element={<AdminLogin/>}></Route>
+                        <Route path="dashboard" element={<Dashboard/>}></Route>
                     </Route>
                     <Route path="*" element={<NotFound/>} ></Route>
                 </Routes>

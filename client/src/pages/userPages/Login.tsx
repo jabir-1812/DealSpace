@@ -6,7 +6,7 @@ import type {LoginRequest} from "../../types/auth.types";
 import { loginUser } from '../../store/slices/authSlice';
 import { useAppDispatch } from '../../store/hooks';
 import toast from 'react-hot-toast';
-import {useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import GoogleLoginButton from '../../components/Button/GoogleLoginButton';
 
 export default function Login() {
@@ -48,19 +48,20 @@ export default function Login() {
   return (
     <div className="min-h-screen bg-full-white">
         <Header />
-
         <main className="flex justify-center px-5 py-12">
-            <div className="w-full max-w-md">
+            <div className="w-full max-w-md rounded-lg border border-light-gray p-6 flex flex-col gap-2">
                 <h1 className="mb-8 text-center text-3xl font-semibold text-metallic-black">
                     Welcome Back
                 </h1>
 
                 {formSubmissionError && (
-                    <p className='text-sm text-red-500'>{formSubmissionError}</p>
+                    <div className='text-sm text-center border py-1 my-2 border-red-500 rounded bg-red-100 text-red-500'>Error: {formSubmissionError}</div>
                 )}
+
+                
                 <form
                     onSubmit={handleSubmit(onSubmit)}
-                    className="flex flex-col gap-5 rounded-lg border border-light-gray p-6"
+                    className="flex flex-col gap-5"
                 >
                     {/* Email */}
                     <div className="flex flex-col gap-2">
@@ -136,14 +137,17 @@ export default function Login() {
                     {/* Submit */}
                     <button
                         type="submit"
-                        className="mt-2 rounded-md bg-metallic-black px-4 py-2.5 font-medium text-full-white transition hover:opacity-90"
+                        disabled={formSubmissionLoading}
+                        className={`mt-2 rounded-md bg-metallic-black px-4 py-2.5 font-medium text-full-white transition hover:opacity-90 ${formSubmissionLoading ? "cursor-not-allowed":"cursor-pointer"}`}
                     >
-                        Sign in
+                        {formSubmissionLoading ? `Loading...`: 'Sign in'}
                     </button>
                 </form>
+                <div className='text-center'>or</div>
                 <div>
                     <GoogleLoginButton/>
                 </div>
+                <div className='text-center'>Don't have account ? <Link to={'/user/register'}><span className='text-sky-500 whitespace-nowrap font-medium cursor-pointer hover:text-sky-700'>Create account</span></Link></div>
             </div>
             
         </main>

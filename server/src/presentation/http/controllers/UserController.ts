@@ -4,7 +4,6 @@ import { VerifyEmailOtp } from '../../../application/use-cases/user/VerifyEmailO
 import { LoginUser } from '../../../application/use-cases/user/LoginUser.js';
 import { StatusCode } from '../../../constants/statusCodes.js';
 import { AppError } from '../../../application/errors/AppError.js';
-import { env } from '../../../config/env.js';
 import type { ResendVerifyEmailOtp } from '../../../application/use-cases/user/ResendVerifyEmailOtp.js';
 import type { LoginWithGoogle } from '../../../application/use-cases/user/LoginWithGoogle.js';
 

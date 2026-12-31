@@ -30,7 +30,7 @@ const GoogleLoginButton = () => {
 
                     // console.log("result from thunk:", result)
                     toast.success("Success");
-                    // navigate("verify-email-otp", {replace: true})
+                    navigate("verify-email-otp", {replace: true})
                     
                 } catch (error) {
                     // console.log(error)

@@ -34,7 +34,7 @@ export default function Header() {
 
     return (
         <div>
-            <div className="bg-metallic-black px-1 py-3 text-white flex justify-between items-center shadow-lg">
+            <div className="bg-metallic-black px-1 lg:px-10 py-3 text-white flex justify-between items-center shadow-lg">
                 <Link to='/'><h1 className="md:text-2xl font-bold">DealSpace</h1></Link>
                 <div className="flex gap-2 justify-between items-center">
                     {!isAuthPage && 
@@ -59,12 +59,15 @@ export default function Header() {
                                         <ButtonBorderBottom>Profile</ButtonBorderBottom>
                                     
                                         {isProfileModalOpen && (
-                                            <div className="fixed inset-0"
+                                            <div className="fixed inset-0 z-100"
                                                 onClick={()=>setIsProfileModalOpen(!isProfileModalOpen)}
                                                 >
                                                 <div className="absolute right-0 top-13 bg-white text-black p-2 rounded flex flex-col gap-1 shadow-md"
-                                                        onClick={(e)=>{e.stopPropagation(); handleLogout();}}>
-                                                    <LightRedButton>Logout</LightRedButton>
+                                                        onClick={(e)=>{e.stopPropagation()}}>
+                                                    <div className="hover:bg-black/10 rounded py-1.5 px-2">{userData.email}</div>
+                                                    <div onClick={handleLogout}>
+                                                        <LightRedButton className="w-full">Logout</LightRedButton>
+                                                    </div>
                                                 </div>
                                             </div>
                                         )}
@@ -75,7 +78,6 @@ export default function Header() {
                     }
                 </div>
             </div>
-            {userData && <p>{userData.email}</p>}
         </div>
     );
 }

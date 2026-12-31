@@ -37,7 +37,7 @@ export function GrayButton({className, children}: ButtonProps){
 
 export function BlackButton({className, children}: ButtonProps){
     return(
-        <button className={`px-1 py-1 text-xs md:text-base bg-metallic-black hover:bg-gray-600 text-white cursor-pointer ${className}`}>
+        <button className={`px-1 py-1 rounded text-xs md:text-base bg-metallic-black hover:bg-gray-600 text-white cursor-pointer ${className}`}>
             {children}
         </button>
     )

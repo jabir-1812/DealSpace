@@ -189,13 +189,7 @@ const authSlice = createSlice({
     reducers: {},
     extraReducers: (builder) => {
         builder
-            .addCase(requestRegistrationOtp.pending, (state) => {
-                // state.loading = true;
-                // state.error = null;
-                // state.success = false;
-                console.log(state)
-            })
-
+            // otp
             .addCase(requestRegistrationOtp.fulfilled, (state, action) => {
                 // state.loading = false;
                 // state.success = true;
@@ -203,25 +197,16 @@ const authSlice = createSlice({
                 console.log("action payload:", action.payload)
                 state.userEmail=action.payload.userEmail
             })
-
             .addCase(requestRegistrationOtp.rejected, (state, action) => {
                 // console.log("rejected case run.", "state:", state, ".action:", action)
                 // console.log(".action:", action)
-                // state.loading = false;
-                // state.error = action.payload ?? "Registration failed";
                 console.log(state, action)
-
             })
-
-
-
             .addCase(resendRegistrationOtp.fulfilled, (state, action)=>{
                 console.log(state)
                 console.log("action payload:", action.payload)
                 state.userEmail=action.payload.userEmail
             })
-
-
             .addCase(verifyRegistrationOtp.fulfilled, (state, action)=>{
                 console.log(state)
                 console.log("verfiyRegstrtnOTP/action payload:", action.payload)
@@ -229,32 +214,25 @@ const authSlice = createSlice({
             })
 
 
+            //google login/register
             .addCase(googleLogin.fulfilled,(state, action)=>{
                 state.userData=action.payload.userData
             })
 
-
+            //login
             .addCase(loginUser.fulfilled, (state, action)=>{
                 state.userData=action.payload.userData
             })
 
 
-            // ...loginUser cases
-            .addCase(logoutUser.pending, (state) => {
-                // state.loading = true;
-                // state.error = null;
-            })
+            //logout
             .addCase(logoutUser.fulfilled, (state) => {
-                // state.loading = false;
                 state.userData = null;
-                // state.isAuthenticated = false;
+                state.userEmail = null;
             })
-            .addCase(logoutUser.rejected, (state, action) => {
-                // state.loading = false;
-                // state.error = action.payload ?? "Logout failed";
-                // still clear local session
+            .addCase(logoutUser.rejected, (state) => {
                 state.userData = null;
-                // state.isAuthenticated = false;
+                state.userEmail = null;
             });
     },
 });

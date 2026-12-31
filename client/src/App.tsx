@@ -8,6 +8,9 @@ import Login from "./pages/userPages/Login";
 import Register from "./pages/userPages/Register";
 import VerifyEmailOtp from "./pages/userPages/VerifyEmailOtp";
 import UserHome from "./pages/userPages/UserHome";
+import ProtectedRoute from "./pages/userPages/ProtectedRoute";
+import PublicRoute from "./pages/userPages/PublicRoute";
+import NotFound from "./pages/NotFound";
 
 function App() {
     return (
@@ -17,11 +20,18 @@ function App() {
                 <Routes>
                     <Route path="/" element={<Home/>}></Route>
                     <Route path="/user" element={<UserLayout/>}>
-                        <Route path="login" element={<Login/>}></Route>
-                        <Route path="register" element={<Register/>}></Route>
+                        {/* Public Route */}
+                        <Route element={<PublicRoute/>}>
+                            <Route path="login" element={<Login/>}></Route>
+                            <Route path="register" element={<Register/>}></Route>
+                        </Route>
                         <Route path="register/verify-email-otp" element={<VerifyEmailOtp/>}></Route>
-                        <Route path="home" element={<UserHome/>}></Route>
+                        {/* protected route */}
+                        <Route element={<ProtectedRoute/>}>
+                            <Route path="home" element={<UserHome/>}></Route>
+                        </Route> 
                     </Route>
+                    <Route path="*" element={<NotFound/>} ></Route>
                 </Routes>
             </BrowserRouter>
         </>

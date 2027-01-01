@@ -1,8 +1,15 @@
 import type { IUserRepository } from '../../../../domain/repositories/IUserRepository.js';
 import type { CreateUserData, User } from '../../../../domain/entities/User.js';
-import { UserModel } from '../models/UserModel.js';
+import { UserModel, type IUserDocument } from '../models/UserModel.js';
+import { UserMapper } from '../mappers/userMapper.js';
+import { BaseRepository } from './BaseRepository.js';
 
-export class UserRepository implements IUserRepository {
+export class UserRepository 
+    extends BaseRepository<IUserDocument> 
+    implements IUserRepository {
+        constructor(){
+            super(UserModel)
+        }
     async create(user: CreateUserData): Promise<User> {
         const createdUser = await UserModel.create({
             email: user.email,
@@ -11,12 +18,7 @@ export class UserRepository implements IUserRepository {
             googleId: user.googleId ?? null,
         });
 
-        return {
-            id: createdUser._id.toString(),
-            email: createdUser.email,
-            password: createdUser.password ?? undefined,
-            isEmailVerified: createdUser.isEmailVerified,
-        };
+        return UserMapper.toDomain(createdUser);
     }
 
     async findByEmail(email: string): Promise<User | null> {
@@ -26,30 +28,17 @@ export class UserRepository implements IUserRepository {
             return null;
         }
 
-        return {
-            id: user._id.toString(),
-            name: user.name,
-            email: user.email,
-            isAdmin: user.isAdmin,
-            password: user.password ?? undefined,
-            isEmailVerified: user.isEmailVerified,
-        };
+        return UserMapper.toDomain(user);
     }
 
     async findById(id: string): Promise<User | null> {
-        const user = await UserModel.findById(id);
+        const user = await this.findDocumentById(id);
 
         if (!user) {
             return null;
         }
 
-        return {
-            id: user._id.toString(),
-            name: user.name,
-            email: user.email,
-            password: user.password ?? undefined,
-            isEmailVerified: user.isEmailVerified,
-        };
+        return UserMapper.toDomain(user);
     }
 
     async updateEmailVerificationStatus(
@@ -77,6 +66,10 @@ export class UserRepository implements IUserRepository {
     }
 
     async findByGoogleId(googleId: string): Promise<User | null> {
-        return await UserModel.findOne({ googleId });
+        const user = await UserModel.findOne({ googleId });
+        if (!user) {
+            return null;
+        }
+        return UserMapper.toDomain(user);
     }
 }

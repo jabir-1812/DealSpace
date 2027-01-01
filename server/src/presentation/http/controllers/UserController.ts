@@ -6,6 +6,7 @@ import { StatusCode } from '../../../constants/statusCodes.js';
 import { AppError } from '../../../application/errors/AppError.js';
 import type { ResendVerifyEmailOtp } from '../../../application/use-cases/user/ResendVerifyEmailOtp.js';
 import type { LoginWithGoogle } from '../../../application/use-cases/user/LoginWithGoogle.js';
+import { UserResponseMapper } from '../mappers/user/userMapper.js';
 
 export class UserController {
     constructor(
@@ -92,7 +93,7 @@ export class UserController {
 
             res.status(StatusCode.OK).json({
                 message: 'Email verified successfully',
-                userData,
+                userData: UserResponseMapper.toDTO(userData)
             });
         } catch (error) {
             next(error);
@@ -158,7 +159,7 @@ export class UserController {
 
             res.status(StatusCode.OK).json({
                 message: 'Google login successful',
-                userData,
+                userData: UserResponseMapper.toDTO(userData),
             });
         } catch (error) {
             next(error);
@@ -197,7 +198,7 @@ export class UserController {
 
             res.status(200).json({
                 message: 'Login successful',
-                userData,
+                userData: UserResponseMapper.toDTO(userData),
             });
         } catch (error) {
             next(error);

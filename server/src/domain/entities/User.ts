@@ -2,10 +2,10 @@ export interface User {
     id: string;
     name?: string;
     email: string;
-    password?: string | undefined;
+    password: string | null;
     isAdmin: boolean;
     isEmailVerified: boolean;
-    googleId?: string;
+    googleId: string | null;
 }
 
 

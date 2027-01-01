@@ -1,19 +1,20 @@
 import type { EmailVerification } from '../../../../domain/entities/EmailVerification.js';
 import type { IEmailVerificationRepository } from '../../../../domain/repositories/IEmailVerificationRepository.js';
-import { EmailVerificationModel } from '../models/EmailVerificationModel.js';
+import { EmailVerificationMapper } from '../mappers/emailVerficationMapper.js';
+import { EmailVerificationModel, type IEmailVerification } from '../models/EmailVerificationModel.js';
+import { BaseRepository } from './BaseRepository.js';
 
-export class EmailVerificationRepository implements IEmailVerificationRepository {
+export class EmailVerificationRepository 
+    extends BaseRepository<IEmailVerification>
+    implements IEmailVerificationRepository {
+
+        constructor(){
+            super(EmailVerificationModel)
+        }
     async create(data: EmailVerification): Promise<EmailVerification> {
         const verification = await EmailVerificationModel.create(data);
 
-        return {
-            id: verification._id.toString(),
-            userId: verification.userId,
-            otpHash: verification.otpHash,
-            expiresAt: verification.expiresAt,
-            attempts: verification.attempts,
-            resendCount: verification.resendCount,
-        };
+        return EmailVerificationMapper.toDomain(verification)
     }
 
     async findByUserId(userId: string): Promise<EmailVerification | null> {
@@ -25,7 +26,7 @@ export class EmailVerificationRepository implements IEmailVerificationRepository
             return null;
         }
 
-        return emailVerificationDoc;
+        return EmailVerificationMapper.toDomain(emailVerificationDoc);
     }
 
     async updateAttempts(userId: string, attempts: number): Promise<void> {
@@ -50,9 +51,6 @@ export class EmailVerificationRepository implements IEmailVerificationRepository
             { $set: { ...data } },
             {
                 new: true,
-                // runValidators: true,
-                // timestamps: false,        // don't manage timestamps here
-                // overwriteImmutable: true, // allow changing createdAt (newer Mongoose versions)
             },
         );
 

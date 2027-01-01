@@ -1,14 +1,15 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema, Types } from 'mongoose';
 
 
 
 export interface IUserDocument {
+    _id: Types.ObjectId;
     name: string;
     email: string;
-    password?: string | null;
+    password: string | null;
     isAdmin: boolean;
     isEmailVerified: boolean;
-    googleId?: string | null;
+    googleId: string | null;
 }
 
 

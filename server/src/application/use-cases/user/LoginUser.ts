@@ -3,6 +3,7 @@ import type { IPasswordHasher } from '../../interfaces/services/IPasswordHasher.
 import type { ITokenService } from '../../interfaces/services/ITokenService.js';
 import { AppError } from '../../errors/AppError.js';
 import { StatusCode } from '../../../constants/statusCodes.js';
+import type { User } from '../../../domain/entities/User.js';
 
 export interface LoginUserRequest {
     email: string;
@@ -10,10 +11,7 @@ export interface LoginUserRequest {
 }
 
 export interface LoginUserResponse {
-    userData: {
-        id: string;
-        email: string;
-    };
+    userData: User,
     accessToken: string;
     refreshToken: string;
 }
